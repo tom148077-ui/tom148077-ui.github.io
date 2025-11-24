@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootShop - Maillots Officiels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex items-center justify-between">
+                <h1 class="text-3xl font-bold">⚽ FootShop</h1>
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Accueil</a>
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Maillots</a>
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Équipes</a>
+                    <a href="#" class="hover:text-yellow-300 transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded-lg font-semibold text-gray-900 transition-colors">
+                        🛒 Panier (0)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-5xl font-bold mb-4">Maillots Officiels</h2>
+            <p class="text-xl mb-8">Les plus grandes équipes européennes</p>
+            <button class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 px-8 py-3 rounded-lg font-bold text-lg transition-colors">
+                Découvrir la collection
+            </button>
+        </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="py-8 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap gap-4 justify-center">
+                <button onclick="filterTeams('all')" class="filter-btn bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors">
+                    Toutes les équipes
+                </button>
+                <button onclick="filterTeams('premier-league')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                    Premier League
+                </button>
+                <button onclick="filterTeams('la-liga')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                    La Liga
+                </button>
+                <button onclick="filterTeams('serie-a')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                    Serie A
+                </button>
+                <button onclick="filterTeams('bundesliga')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                    Bundesliga
+                </button>
+                <button onclick="filterTeams('ligue-1')" class="filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors">
+                    Ligue 1
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Grid -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be inserted here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-lg p-6 max-w-md w-full">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xl font-bold">Panier</h3>
+                    <button onclick="closeCart()" class="text-gray-500 hover:text-gray-700">✕</button>
+                </div>
+                <div id="cart-items" class="space-y-4">
+                    <!-- Cart items will be inserted here -->
+                </div>
+                <div class="border-t pt-4 mt-4">
+                    <div class="flex justify-between items-center font-bold text-lg">
+                        <span>Total:</span>
+                        <span id="cart-total">0€</span>
+                    </div>
+                    <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold mt-4 transition-colors">
+                        Procéder au paiement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">FootShop</h4>
+                    <p class="text-gray-300">Votre boutique officielle de maillots de football des plus grandes équipes européennes.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">Accueil</a></li>
+                        <li><a href="#" class="hover:text-white">Maillots</a></li>
+                        <li><a href="#" class="hover:text-white">Équipes</a></li>
+                        <li><a href="#" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Service client</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#" class="hover:text-white">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white">Livraison</a></li>
+                        <li><a href="#" class="hover:text-white">Retours</a></li>
+                        <li><a href="#" class="hover:text-white">Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Suivez-nous</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl">📘</a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl">📷</a>
+                        <a href="#" class="text-gray-300 hover:text-white text-2xl">🐦</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 FootShop. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Product data with official team names
+        const products = [
+            // Premier League
+            { id: 1, name: "Manchester United", league: "premier-league", price: 89, image: "🔴", colors: ["Rouge", "Blanc", "Noir"] },
+            { id: 2, name: "Manchester City", league: "premier-league", price: 89, image: "🔵", colors: ["Bleu ciel", "Blanc", "Violet"] },
+            { id: 3, name: "Liverpool FC", league: "premier-league", price: 89, image: "🔴", colors: ["Rouge", "Blanc", "Jaune"] },
+            { id: 4, name: "Chelsea FC", league: "premier-league", price: 89, image: "🔵", colors: ["Bleu", "Blanc", "Jaune"] },
+            { id: 5, name: "Arsenal FC", league: "premier-league", price: 89, image: "🔴", colors: ["Rouge", "Blanc", "Noir"] },
+            { id: 6, name: "Tottenham Hotspur", league: "premier-league", price: 89, image: "⚪", colors: ["Blanc", "Bleu marine", "Jaune"] },
+            
+            // La Liga
+            { id: 7, name: "Real Madrid CF", league: "la-liga", price: 95, image: "⚪", colors: ["Blanc", "Violet", "Rose"] },
+            { id: 8, name: "FC Barcelona", league: "la-liga", price: 95, image: "🔵", colors: ["Blaugrana", "Jaune", "Noir"] },
+            { id: 9, name: "Atlético de Madrid", league: "la-liga", price: 85, image: "🔴", colors: ["Rouge et blanc", "Bleu", "Noir"] },
+            { id: 10, name: "Sevilla FC", league: "la-liga", price: 79, image: "⚪", colors: ["Blanc", "Rouge", "Noir"] },
+            { id: 11, name: "Real Sociedad", league: "la-liga", price: 75, image: "🔵", colors: ["Bleu et blanc", "Jaune", "Rouge"] },
+            
+            // Serie A
+            { id: 12, name: "Juventus FC", league: "serie-a", price: 89, image: "⚫", colors: ["Noir et blanc", "Bleu", "Jaune"] },
+            { id: 13, name: "AC Milan", league: "serie-a", price: 89, image: "🔴", colors: ["Rouge et noir", "Blanc", "Bleu"] },
+            { id: 14, name: "Inter Milan", league: "serie-a", price: 89, image: "🔵", colors: ["Bleu et noir", "Blanc", "Jaune"] },
+            { id: 15, name: "AS Roma", league: "serie-a", price: 79, image: "🟡", colors: ["Rouge et jaune", "Blanc", "Bleu"] },
+            { id: 16, name: "SSC Napoli", league: "serie-a", price: 85, image: "🔵", colors: ["Bleu", "Blanc", "Bleu clair"] },
+            
+            // Bundesliga
+            { id: 17, name: "Bayern Munich", league: "bundesliga", price: 89, image: "🔴", colors: ["Rouge", "Blanc", "Bleu marine"] },
+            { id: 18, name: "Borussia Dortmund", league: "bundesliga", price: 85, image: "🟡", colors: ["Jaune et noir", "Blanc", "Rouge"] },
+            { id: 19, name: "RB Leipzig", league: "bundesliga", price: 79, image: "🔴", colors: ["Rouge et blanc", "Bleu", "Jaune"] },
+            { id: 20, name: "Bayer Leverkusen", league: "bundesliga", price: 75, image: "🔴", colors: ["Rouge et noir", "Blanc", "Jaune"] },
+            
+            // Ligue 1
+            { id: 21, name: "Paris Saint-Germain", league: "ligue-1", price: 95, image: "🔵", colors: ["Bleu et rouge", "Blanc", "Rose"] },
+            { id: 22, name: "Olympique de Marseille", league: "ligue-1", price: 79, image: "⚪", colors: ["Blanc et bleu", "Bleu marine", "Orange"] },
+            { id: 23, name: "Olympique Lyonnais", league: "ligue-1", price: 75, image: "⚪", colors: ["Blanc", "Bleu", "Rouge"] },
+            { id: 24, name: "AS Monaco", league: "ligue-1", price: 79, image: "🔴", colors: ["Rouge et blanc", "Bleu", "Jaune"] }
+        ];
+
+        let cart = [];
+        let currentFilter = 'all';
+
+        function renderProducts(productsToShow = products) {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = '';
+
+            productsToShow.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-lg shadow-md card-hover overflow-hidden product-card';
+                productCard.setAttribute('data-league', product.league);
+                
+                productCard.innerHTML = `
+                    <div class="p-6">
+                        <div class="text-6xl text-center mb-4">${product.image}</div>
+                        <h3 class="text-xl font-bold text-gray-800 mb-2">${product.name}</h3>
+                        <p class="text-gray-600 mb-4">Maillot officiel ${new Date().getFullYear()}/${new Date().getFullYear() + 1}</p>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Couleur:</label>
+                            <select class="w-full border border-gray-300 rounded-md px-3 py-2" id="color-${product.id}">
+                                ${product.colors.map(color => `<option value="${color}">${color}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Taille:</label>
+                            <select class="w-full border border-gray-300 rounded-md px-3 py-2" id="size-${product.id}">
+                                <option value="S">S</option>
+                                <option value="M">M</option>
+                                <option value="L">L</option>
+                                <option value="XL">XL</option>
+                                <option value="XXL">XXL</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-2xl font-bold text-blue-600">${product.price}€</span>
+                            <button onclick="addToCart(${product.id})" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                                Ajouter au panier
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                grid.appendChild(productCard);
+            });
+        }
+
+        function filterTeams(league) {
+            currentFilter = league;
+            
+            // Update filter buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = 'filter-btn bg-gray-200 text-gray-700 px-6 py-2 rounded-full font-semibold hover:bg-gray-300 transition-colors';
+            });
+            event.target.className = 'filter-btn bg-blue-600 text-white px-6 py-2 rounded-full font-semibold hover:bg-blue-700 transition-colors';
+            
+            // Filter products
+            if (league === 'all') {
+                renderProducts(products);
+            } else {
+                const filteredProducts = products.filter(product => product.league === league);
+                renderProducts(filteredProducts);
+            }
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const color = document.getElementById(`color-${productId}`).value;
+            const size = document.getElementById(`size-${productId}`).value;
+            
+            const cartItem = {
+                ...product,
+                color,
+                size,
+                quantity: 1,
+                cartId: Date.now() + Math.random()
+            };
+            
+            cart.push(cartItem);
+            updateCartDisplay();
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Ajouté! ✓';
+            button.className = 'bg-green-600 text-white px-6 py-2 rounded-lg font-semibold';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.className = 'bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold transition-colors';
+            }, 1500);
+        }
+
+        function updateCartDisplay() {
+            const cartButton = document.querySelector('button:has-text("🛒")') || document.querySelector('button[class*="bg-yellow"]');
+            if (cartButton) {
+                cartButton.innerHTML = `🛒 Panier (${cart.length})`;
+            }
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cart-modal');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+            
+            cartItems.innerHTML = '';
+            let total = 0;
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p class="text-gray-500 text-center py-4">Votre panier est vide</p>';
+            } else {
+                cart.forEach(item => {
+                    total += item.price;
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'flex items-center justify-between p-3 border rounded-lg';
+                    itemDiv.innerHTML = `
+                        <div>
+                            <h4 class="font-semibold">${item.name}</h4>
+                            <p class="text-sm text-gray-600">${item.color} - Taille ${item.size}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <span class="font-bold">${item.price}€</span>
+                            <button onclick="removeFromCart('${item.cartId}')" class="text-red-500 hover:text-red-700">🗑️</button>
+                        </div>
+                    `;
+                    cartItems.appendChild(itemDiv);
+                });
+            }
+            
+            cartTotal.textContent = `${total}€`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeCart() {
+            document.getElementById('cart-modal').classList.add('hidden');
+        }
+
+        function removeFromCart(cartId) {
+            cart = cart.filter(item => item.cartId !== cartId);
+            updateCartDisplay();
+            openCart(); // Refresh cart display
+        }
+
+        // Add click event to cart button
+        document.addEventListener('DOMContentLoaded', function() {
+            const cartButton = document.querySelector('button[class*="bg-yellow"]');
+            if (cartButton) {
+                cartButton.addEventListener('click', openCart);
+            }
+            
+            // Initial render
+            renderProducts();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('cart-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeCart();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97d7767a44be887a',t:'MTc1NzU5NjgyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+<!-- PayPal SDK -->
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=EUR"></script>
+<!-- Ajout du fond d'arrière-plan voiture.jpg -->
+<style>
+    body {
+        background-image: url('voiture.jpg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>
+<!-- Modification du nom du site et ajout du logo -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Changer le nom du site dans le header
+        const headerTitle = document.querySelector('header h1');
+        if (headerTitle) {
+            headerTitle.innerHTML = `<img src="LOGO.jpeg" alt="Logo" class="inline-block h-10 w-10 mr-2 align-middle rounded-full shadow-md"> LEGEND JERSEYS`;
+        }
+        // Changer le nom du site dans le footer
+        const footerTitle = document.querySelector('footer h4');
+        if (footerTitle) {
+            footerTitle.textContent = 'LEGEND JERSEYS';
+        }
+        // Changer le texte descriptif du footer
+        const footerDesc = document.querySelector('footer p.text-gray-300');
+        if (footerDesc) {
+            footerDesc.textContent = 'Votre boutique officielle de maillots de football des plus grandes équipes européennes.';
+        }
+        // Changer le titre de la page
+        document.title = 'LEGEND JERSEYS - Maillots Officiels';
+    });
+</script>
+<style>
+    body {
+        background-image: url('LOGO.jpeg');
+        background-size: cover;
+        background-repeat: no-repeat;
+        background-attachment: fixed;
+    }
+</style>
